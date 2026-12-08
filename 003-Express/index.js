@@ -2,6 +2,8 @@ import express from 'express' //this os a node js framework
 import chalk from 'chalk'
 
 const app = express();
+//middleware
+app.use(express.json())//this is an express inbuilt method for reading json date.
 
 //Mock Database of products
 const products = [
@@ -47,6 +49,68 @@ app.get("/products", (req, res) =>{
     res.json(filteredProducts)
 
 })
+
+//CRUD
+/**
+ * C => CREATE
+ * R => READ (FETCHING (app.get))
+ * U => UPDATE
+ * D => DELETE
+ */
+
+//post end => add product to the json
+app.post("/add-product", (req, res) =>{
+    //product_name, price, category
+    const { product_name, price, category} =req.body
+    //input validation
+    if(!product_name || !price || !category) {
+        return res.status(400).json({error: "All fields are required"})
+    }
+    const newProduct = {
+        id: products.length + 1,
+        product_name,
+        price,
+        category
+    }
+    console.log(newProduct)
+
+    products.push(newProduct)
+
+    res.status(201).json(products)
+
+})
+
+//update endpoint => update a product
+app.put("/products/:id", (req, res) => {
+    const{id} = req.params
+    const product = products.find((p) => p.id === Number(id))
+    if (!product) {
+        return res.status(404).json({
+            message: "Product not found"
+        })
+    }
+
+    const { product_name } = req.body
+    if (!product_name) {
+        return res.status(400).json({ error: "product_name is required" })
+    }
+
+    product.product_name = product_name
+    res.json(products)
+})
+
+//delete ndpoint
+app.delete("/delete/:id", (req, res) => {
+    const { id } = req.params
+    const productIndex = products.findIndex((p) => p.id === Number(id))//returns index of that element
+    
+    const deleteProducts = products.slice(productIndex, 1)
+    res.status(200).json({"message":"product deleted sucessfully"})
+
+
+})
+
+
 
 app.listen(3001, ()=> {
     console.log(chalk.green("server is running on http://localhost:3001"))
