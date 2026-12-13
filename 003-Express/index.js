@@ -1,16 +1,21 @@
 import express from 'express' //this os a node js framework
 import chalk from 'chalk'
+import productRoute from './Routes/product.routes.js';
+import userRoutes from "./Routes/user.routes.js"
+
+//import database from "./Db/database.js"
+//console.log(database.users)
+
 
 const app = express();
 //middleware
 app.use(express.json())//this is an express inbuilt method for reading json date.
 
-//Mock Database of products
-const products = [
-    {id: 1, product_name: "A", price: 60, category:"food"},
-    {id: 2, product_name: "B", price: 1500, category:"beddings"},
-    {id: 3, product_name: "C", price: 500, category:"fashion"}
-]
+app.use("/products", productRoute)
+app.use("/users", userRoutes)
+
+
+
 
 //endpoints
 //health
@@ -18,7 +23,25 @@ app.get("/health", (req, res) =>{
     res.json({status:"ok"})
 })
 
+app.listen(3001, ()=> {
+    console.log(chalk.green("server is running on http://localhost:3001"))
+})
 
+//httplocalhost:3001/products/add
+
+  
+
+
+/*
+//Mock Database of products
+const products = [
+    {id: 1, product_name: "A", price: 60, category:"food"},
+    {id: 2, product_name: "B", price: 1500, category:"beddings"},
+    {id: 3, product_name: "C", price: 500, category:"fashion"}
+]
+*/
+
+/*
 //endpoint that returns all the products
 app.get("/all", (req, res) => {
     res.json(products)
@@ -50,6 +73,9 @@ app.get("/products", (req, res) =>{
 
 })
 
+*/
+
+
 //CRUD
 /**
  * C => CREATE
@@ -58,6 +84,7 @@ app.get("/products", (req, res) =>{
  * D => DELETE
  */
 
+/*
 //post end => add product to the json
 app.post("/add-product", (req, res) =>{
     //product_name, price, category
@@ -110,8 +137,5 @@ app.delete("/delete/:id", (req, res) => {
 
 })
 
+*/
 
-
-app.listen(3001, ()=> {
-    console.log(chalk.green("server is running on http://localhost:3001"))
-})
