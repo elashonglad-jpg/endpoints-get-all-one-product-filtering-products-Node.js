@@ -1,10 +1,12 @@
-import express from 'express' //this os a node js framework
+import express, { json } from 'express' //this os a node js framework
 import chalk from 'chalk'
 import productRoute from './Routes/product.routes.js';
 import userRoutes from "./Routes/user.routes.js"
+import categoryRoutes from "./Routes/category.routes.js"            
+import orderRoute from "./Routes/orders.routes.js"
 
 //import database from "./Db/database.js"
-//console.log(database.users)
+//console.log(database.users)  
 
 
 const app = express();
@@ -13,8 +15,8 @@ app.use(express.json())//this is an express inbuilt method for reading json date
 
 app.use("/products", productRoute)
 app.use("/users", userRoutes)
-
-
+app.use("/categories", categoryRoutes)
+app.use("/orders", orderRoute) 
 
 
 //endpoints

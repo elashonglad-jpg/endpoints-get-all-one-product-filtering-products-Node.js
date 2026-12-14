@@ -2,7 +2,7 @@ import database from "../Db/database.js"
 //console.log(database.products)
 
 const products = database.products
-console.log(products)
+//console.log(products)
 
 /*const users = database.users
 console.log(users)*/
@@ -91,16 +91,16 @@ export const updateProduct = (req, res) => {
     product.product_name = product_name
     return res.json(products)
 }
-
+//deleting a product
 export const deleteProduct = (req, res) =>{
     const { id } = req.params
     const productIndex = products.findIndex((p) => p.id === Number(id))//returns index of that element
     
-    const deleteProducts = products.slice(productIndex, 1)
+    const deletedProduct = products.slice(productIndex, 1)
 
     return res.json({
         "message":"product deleted sucessfully",
-        product: deleteProduct[0]
+        product: deletedProduct[0]
 
     })
 
